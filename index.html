@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>5Paisa Login Callback</title>
+</head>
+<body>
+  <h2>5Paisa Login Successful</h2>
+  <p id="status">Checking login response...</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("RequestToken");
+
+    document.getElementById("status").textContent =
+      token ? "RequestToken received successfully." :
+      "Waiting for 5Paisa login response.";
+
+    if (token) {
+      document.getElementById("status").textContent =
+        "RequestToken received. Keep it private.";
+    }
+  </script>
+</body>
+</html>
